@@ -260,3 +260,23 @@ Content-Type: application/json
     "visit_hour": 670
   }
 }
+
+###
+
+# 7. Expected HTTP 200（先运行 python3 -m service snapshot state/demo-backup.sqlite3）
+POST {{base}}/v1/actions/accept-snapshot-recovery
+Content-Type: application/json
+
+{
+  "snapshot": "state/demo-backup.sqlite3"
+}
+
+###
+
+# 8. Expected HTTP 200（填入第 7 步返回的 snapshot.sha256）
+POST {{base}}/v1/actions/read-recovery-acceptance
+Content-Type: application/json
+
+{
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

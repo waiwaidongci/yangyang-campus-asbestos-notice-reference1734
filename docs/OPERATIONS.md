@@ -9,3 +9,12 @@ CLI 及 HTTP 使用同一 SQLite 文件。SEARCH_DB 可配置路径，SEARCH_HOS
 
 维护时用 SQLite 的备份接口创建一致备份。恢复前停止进程并确认目标路径；
 重启后运行 `python3 -m service.probe` 检查状态。容器重建时保留 Compose 卷。
+
+## 恢复验收
+
+备份文件通过 `inspect-snapshot` 校验后，还需要恢复验收才能当成可恢复：
+`accept-snapshot-recovery` 接收快照路径（可选 `sha256` 预期摘要），在文件完整性之外
+逐条核对现役版次告示的原文与检索词项。缺检索依据的告示按条隔离，不进可用范围；
+失败超过版内四分之一时整版回退。动作返回恢复版本、可用范围和依据，并以备份摘要
+为键登记恢复单——同一备份重试直接回读既有恢复单，不新增。`read-recovery-acceptance`
+按摘要回读恢复单。
